@@ -1,0 +1,2659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planet Is Our Home — Track 3 Validation &amp; Partnership Platform For Sustainability</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & BASE RESET (100% SELF-CONTAINED, ZERO CDN DEPENDENCIES)
+       ========================================================================= */
+    :root {
+      --bg-canvas: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border-light: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --emerald-50: #ecfdf5;
+      --emerald-100: #d1fae5;
+      --emerald-200: #a7f3d0;
+      --emerald-500: #10b981;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --emerald-800: #065f46;
+      --emerald-900: #064e3b;
+
+      --amber-50: #fffbeb;
+      --amber-200: #fde68a;
+      --amber-700: #b45309;
+
+      --rose-50: #fff1f2;
+      --rose-200: #fecdd3;
+      --rose-700: #be123c;
+
+      --blue-50: #eff6ff;
+      --blue-200: #bfdbfe;
+      --blue-700: #1d4ed8;
+
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 28px -6px rgba(15, 23, 42, 0.12);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Bulletproof Clickability & Accessibility */
+    button, [role="button"], select, input, textarea, label {
+      pointer-events: auto;
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.985);
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--emerald-600);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       2. TOP HEADER & 5-TAB NAVIGATION BAR
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .brand-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: transparent;
+      border: none;
+      padding: 4px;
+      text-align: left;
+      border-radius: var(--radius-md);
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--emerald-600), var(--emerald-800));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-name {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .track-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: var(--radius-full);
+      background: var(--emerald-50);
+      color: var(--emerald-800);
+      border: 1px solid var(--emerald-200);
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      padding: 7px 12px;
+      border-radius: var(--radius-md);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald-600);
+      display: inline-block;
+    }
+
+    .score-val {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--emerald-800);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: var(--radius-md);
+      font-size: 0.83rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--emerald-600);
+      color: #ffffff;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .btn-primary:hover {
+      background: var(--emerald-700);
+    }
+
+    .btn-dark-green {
+      background: var(--emerald-800);
+      color: #ffffff;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .btn-dark-green:hover {
+      background: var(--emerald-900);
+    }
+
+    .btn-secondary {
+      background: var(--emerald-50);
+      color: var(--emerald-800);
+      border-color: var(--emerald-200);
+    }
+
+    .btn-secondary:hover {
+      background: var(--emerald-100);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-secondary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-lg {
+      padding: 13px 22px;
+      font-size: 0.94rem;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.76rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 6px 0 10px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.83rem;
+      font-weight: 700;
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: var(--emerald-700);
+      color: #ffffff;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .tab-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--border-light);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active .tab-num {
+      background: #ffffff;
+      color: var(--emerald-800);
+    }
+
+    /* Active Sample Profile Banner */
+    .profile-banner {
+      background: var(--emerald-50);
+      border-bottom: 1px solid var(--emerald-200);
+      padding: 8px 0;
+      font-size: 0.8rem;
+      color: var(--emerald-900);
+    }
+
+    .profile-banner-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge-solid {
+      background: var(--emerald-800);
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    /* =========================================================================
+       3. CARDS, GRIDS & TYPOGRAPHY
+       ========================================================================= */
+    main {
+      padding: 24px 0 48px;
+      min-height: calc(100vh - 180px);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--emerald-700);
+      margin-bottom: 4px;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .section-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin: 6px 0 0;
+      max-width: 800px;
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    .hero-title {
+      font-size: 2.15rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 10px 0 14px;
+    }
+
+    .hero-title span {
+      color: var(--emerald-600);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0 16px;
+    }
+
+    .partnership-callout {
+      background: var(--emerald-50);
+      border: 1px solid var(--emerald-200);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      color: var(--emerald-900);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .snapshot-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kpi-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .kpi-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .kpi-grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 500px) {
+      .kpi-grid-4, .kpi-grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .mini-kpi {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .mini-kpi-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .mini-kpi-num {
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 4px 0 2px;
+    }
+
+    .mini-kpi-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--emerald-700);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--border-light);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--emerald-600);
+      border-radius: var(--radius-full);
+      transition: width 0.3s ease;
+    }
+
+    /* =========================================================================
+       4. PROBLEM CARDS, SDG MATRIX & INITIATIVE CARDS
+       ========================================================================= */
+    .highlight-pulse {
+      box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.28);
+      border-color: var(--emerald-600) !important;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .problem-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .problem-card:hover {
+      border-color: var(--emerald-600);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .problem-card.verified {
+      border-color: var(--emerald-600);
+      background: #f4fbf7;
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tag-emerald {
+      background: var(--emerald-100);
+      color: var(--emerald-900);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .tag-gray {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .evidence-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin: 10px 0 12px;
+    }
+
+    .card-btn-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .sdg-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sdg-card:hover {
+      border-color: var(--emerald-600);
+      background: #fafffd;
+    }
+
+    .sdg-card.expanded {
+      border-color: var(--emerald-700);
+      background: var(--emerald-50);
+    }
+
+    .sdg-badge {
+      display: inline-block;
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .sdg-detail-drawer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.78rem;
+      color: var(--text-primary);
+    }
+
+    /* =========================================================================
+       5. FORMS, FILTER PILLS & LOCAL INITIATIVES
+       ========================================================================= */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 580px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      background: #ffffff;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--emerald-600);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      padding: 6px 13px;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-secondary);
+    }
+
+    .filter-pill:hover {
+      background: var(--bg-subtle);
+    }
+
+    .filter-pill.active {
+      background: var(--emerald-700);
+      color: #ffffff;
+      border-color: var(--emerald-700);
+    }
+
+    .project-metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      text-align: center;
+      margin: 12px 0;
+      font-size: 0.76rem;
+    }
+
+    /* =========================================================================
+       6. COMPETENCY SLIDERS, RADAR CHART & ROADMAP
+       ========================================================================= */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 920px) {
+      .split-2 { grid-template-columns: 1fr; }
+    }
+
+    .slider-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .slider-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .stepper-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-btn:hover {
+      background: var(--emerald-50);
+      border-color: var(--emerald-600);
+      color: var(--emerald-800);
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--emerald-600);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    .phase-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .phase-tab-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .phase-tab-btn.active {
+      background: var(--emerald-700);
+      color: #ffffff;
+      border-color: var(--emerald-700);
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .checklist-item:hover {
+      border-color: var(--emerald-600);
+    }
+
+    .checklist-item.checked {
+      background: var(--emerald-50);
+      border-color: var(--emerald-200);
+    }
+
+    /* =========================================================================
+       7. POLICY STATUS SELECTORS & PARTNERSHIP HUB
+       ========================================================================= */
+    .policy-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .status-pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .status-choice {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-secondary);
+    }
+
+    .status-choice.selected-aligned {
+      background: var(--emerald-700);
+      color: #ffffff;
+      border-color: var(--emerald-700);
+    }
+
+    .status-choice.selected-progress {
+      background: var(--amber-50);
+      color: var(--amber-700);
+      border-color: var(--amber-200);
+    }
+
+    .status-choice.selected-gap {
+      background: var(--rose-50);
+      color: var(--rose-700);
+      border-color: var(--rose-200);
+    }
+
+    .track-selector-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 540px) {
+      .track-selector-grid { grid-template-columns: 1fr; }
+    }
+
+    .partner-track-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .partner-track-btn:hover {
+      border-color: var(--emerald-600);
+    }
+
+    .partner-track-btn.selected {
+      background: var(--emerald-50);
+      border-color: var(--emerald-600);
+      color: var(--emerald-900);
+    }
+
+    /* =========================================================================
+       8. MODAL & TOAST NOTIFICATIONS
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-light);
+    }
+
+    .toast-stack {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.83rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border-left: 4px solid var(--emerald-500);
+    }
+
+    .site-footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border-light);
+      padding: 18px 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Stack -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- Field Evidence Edit Modal -->
+  <div id="evidence-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 id="modal-title" style="font-size:1.08rem; font-weight:800;">Edit Field Evidence &amp; Verification Notes</h3>
+        <button type="button" id="btn-close-modal" class="btn btn-outline btn-sm" aria-label="Close modal">&times; Close</button>
+      </div>
+      <p id="modal-subtitle" style="font-size:0.82rem; color:var(--text-secondary); margin:0 0 12px;"></p>
+      <div class="form-group" style="margin-bottom:16px;">
+        <label for="modal-evidence-input" class="form-label">Grounded Field Evidence / Community Observation</label>
+        <textarea id="modal-evidence-input" rows="4" class="form-control" placeholder="Enter local measurements, community logs, or verification sources..."></textarea>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" id="btn-cancel-modal" class="btn btn-outline">Cancel</button>
+        <button type="button" id="btn-save-modal" class="btn btn-primary">Save &amp; Verify Evidence</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Top Header Bar -->
+  <header class="site-header no-print">
+    <div class="container">
+      <div class="header-top">
+        <!-- Brand Logo & Title -->
+        <button type="button" id="btn-brand-home" class="brand-btn" title="Return to Overview">
+          <div class="brand-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3.6 9h16.8M3.6 15h16.8"></path>
+              <path d="M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title-row">
+              <span class="brand-name">Planet Is Our Home For Sustainability</span>
+              <span class="track-pill">Track 3 Validation &amp; Partnership Platform For Sustainability </span>
+            </div>
+            <div class="brand-sub">Local Networks &amp; Experience &bull; UN SDGs 13, 8, 10 &amp; 17</div>
+          </div>
+        </button>
+
+        <!-- Header Action Controls -->
+        <div class="header-actions">
+          <div class="score-pill" title="Live Validation Readiness Score">
+            <span class="pulse-dot"></span>
+            <span>Readiness Score:</span>
+            <span id="header-score" class="score-val">0%</span>
+          </div>
+
+          <button type="button" id="btn-load-sample" class="btn btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span>Load Sample Environmental Profile</span>
+          </button>
+
+          <button type="button" id="btn-partner-jump" class="btn btn-dark-green">
+            Partner With Me For Environmental Resilience
+          </button>
+
+          <button type="button" id="btn-reset-data" class="btn btn-outline">
+            Reset Data
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Interactive Navigation Tabs -->
+      <nav class="nav-tabs" aria-label="5-Screen End-to-End Flow">
+        <button type="button" class="tab-btn active" data-tab="overview">
+          <span class="tab-num">1</span>
+          <span>Overview &amp; Mission</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="local">
+          <span class="tab-num">2</span>
+          <span>Local Env. Management</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="competency">
+          <span class="tab-num">3</span>
+          <span> Competency &amp; Roadmap</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="policy">
+          <span class="tab-num">4</span>
+          <span>National Policy &amp; Finance</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="dossier">
+          <span class="tab-num">5</span>
+          <span>Validation Dossier &amp; Partnership Hub</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Active Profile Confirmation Banner -->
+  <div id="profile-banner" class="profile-banner hidden no-print">
+    <div class="container profile-banner-inner">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span class="badge-solid">LOADED SAMPLE PROFILE</span>
+        <strong id="banner-network-name">Kakuma / Turkana West Local Climate Resilience Network (ASAL Zone)</strong>
+      </div>
+      <span style="font-weight:700; color:var(--emerald-800);">All 5 validation &amp; partnership screens pre-populated for live walkthrough</span>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="container">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: OVERVIEW & MISSION                                           -->
+    <!-- =================================================================== -->
+    <section id="panel-overview" class="tab-panel active">
+      <div class="card">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">Local Networks &amp; Experience Hackathon &bull; Track 3: Validation</span>
+            <h1 class="hero-title">Verify Real Problem.<br /><span>Validate Grounded Solutions.</span></h1>
+            <p class="section-desc">
+              <strong>Planet Is Our Home For Sustainability</strong> empowers grassroots climate networks, youth stewards, and local communities to verify real environmental challenges from lived experience—turning field evidence into policy-aligned, fund-ready impact across <strong>UN SDGs 13, 8, 10, and 17</strong>.
+            </p>
+
+            <div class="hero-cta-row">
+              <button type="button" id="btn-hero-verify-problem" class="btn btn-secondary btn-lg">
+                <span>Verify Real Problem</span>
+              </button>
+              <button type="button" id="btn-hero-verify-solution" class="btn btn-primary btn-lg">
+                <span>Verify the Solution</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+              <button type="button" id="btn-hero-sample" class="btn btn-outline btn-lg">
+                <span>Load Sample Environmental Profile</span>
+              </button>
+            </div>
+
+            <div class="partnership-callout">
+              <div>
+                <strong>Hiring &amp; Partnership Showcase:</strong> Looking for technical co-builders, climate-finance partners, and mission-driven teams to scale this platform.
+              </div>
+              <button type="button" id="btn-callout-partner" class="btn btn-dark-green btn-sm">
+                Explore Partnership Hub &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Validation Readiness Snapshot -->
+          <div class="snapshot-box">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:0.75rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Live Validation Snapshot</span>
+                <span class="tag-emerald">100% Interactive</span>
+              </div>
+
+              <div class="kpi-grid-2">
+                <div class="mini-kpi">
+                  <div class="mini-kpi-label">Problems Verified</div>
+                  <div id="snap-problems" class="mini-kpi-num">0 / 6</div>
+                  <div class="mini-kpi-sub">Ground-truth evidence</div>
+                </div>
+                <div class="mini-kpi">
+                  <div class="mini-kpi-label">Local Initiatives</div>
+                  <div id="snap-projects" class="mini-kpi-num">0 / 0</div>
+                  <div class="mini-kpi-sub">Peer-verified actions</div>
+                </div>
+                <div class="mini-kpi">
+                  <div class="mini-kpi-label"> Competency Score</div>
+                  <div id="snap-competency" class="mini-kpi-num">0%</div>
+                  <div class="mini-kpi-sub">Skills &amp; roadmap</div>
+                </div>
+                <div class="mini-kpi">
+                  <div class="mini-kpi-label">National Policy Bridge</div>
+                  <div id="snap-policy" class="mini-kpi-num">0%</div>
+                  <div class="mini-kpi-sub">NCCAP / CCCF / NDC</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mini-kpi">
+              <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:800;">
+                <span>Overall Validation &amp; Partnership Readiness</span>
+                <span id="snap-overall-text" style="color:var(--emerald-700);">0%</span>
+              </div>
+              <div class="progress-track">
+                <div id="snap-overall-bar" class="progress-fill" style="width:0%;"></div>
+              </div>
+              <div style="font-size:0.72rem; color:var(--text-muted);">
+                Complete all 5 screens or click <strong>Load Sample Environmental Profile</strong> for an instant demo.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6-Problem Ground-Truth Evidence Grid -->
+      <div id="problem-verification-card" class="card">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow">Screen 1 &bull; Verify Real Problem</span>
+            <h2 class="section-title">6-Problem Ground-Truth Evidence Grid</h2>
+            <p class="section-desc">
+              Toggle <strong>Verified on Ground</strong> on any problem card to confirm lived local evidence, or click <strong>Edit Field Notes</strong> to update community observations in real time.
+            </p>
+          </div>
+          <button type="button" id="btn-verify-all-problems" class="btn btn-secondary">
+            Verify All 6 Problems
+          </button>
+        </div>
+
+        <div id="problems-grid" class="grid-3"></div>
+      </div>
+
+      <!-- 4-SDG Alignment Matrix -->
+      <div class="card">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow">Multi-Goal Impact Matrix</span>
+            <h2 class="section-title">UN SDGs 13, 8, 10 &amp; 17 Alignment (Click Any Card to Inspect Indicators)</h2>
+            <p class="section-desc">
+              Every verified community intervention connects urgent climate resilience with decent green jobs, equity for arid and marginalized wards, and institutional partnerships.
+            </p>
+          </div>
+        </div>
+
+        <div id="sdg-cards-grid" class="kpi-grid-4"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: LOCAL ENVIRONMENTAL MANAGEMENT                               -->
+    <!-- =================================================================== -->
+    <section id="panel-local" class="tab-panel">
+      <div class="card">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow">Screen 2 &bull; Verify the Solution</span>
+            <h2 class="section-title">Local Environmental Management &amp; Initiative Registry</h2>
+            <p class="section-desc">
+              Register community-led environmental solutions, filter by UN SDG impact, toggle peer evidence verification, and track real-time household, and jobs impact metrics.
+            </p>
+          </div>
+          <button type="button" id="btn-toggle-project-form" class="btn btn-primary">
+            + Register Local Environmental Initiative
+          </button>
+        </div>
+
+        <!-- Live Impact KPI Strip -->
+        <div class="kpi-grid-4">
+          <div class="mini-kpi">
+            <div class="mini-kpi-label">Verified Initiatives</div>
+            <div id="kpi-proj-verified-big" class="mini-kpi-num">0 / 0</div>
+            <div id="kpi-proj-verified" class="mini-kpi-sub">0% peer-verified</div>
+          </div>
+          <div class="mini-kpi">
+            <div class="mini-kpi-label">Households Protected</div>
+            <div id="kpi-proj-households" class="mini-kpi-num">0</div>
+            <div class="mini-kpi-sub">Water, food &amp; flood resilience</div>
+          </div>
+          <div class="mini-kpi">
+            <div class="mini-kpi-label">Green Jobs Created (SDG 8)</div>
+            <div id="kpi-proj-jobs" class="mini-kpi-num">0</div>
+            <div class="mini-kpi-sub">Youth &amp; local stewards</div>
+          </div>
+          <div class="mini-kpi">
+            <div class="mini-kpi-label">Annual CO₂e Reduced</div>
+            <div id="kpi-proj-co2" class="mini-kpi-num" style="color:var(--emerald-700);">0 tons</div>
+            <div class="mini-kpi-sub">Verified mitigation impact</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Register Local Environmental Initiative Form -->
+      <div id="new-project-form-card" class="card" style="border-color:var(--emerald-200);">
+        <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:14px;">Register Local Environmental Initiative</h3>
+        <form id="form-add-project">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="inp-proj-title" class="form-label">Initiative Name *</label>
+              <input id="inp-proj-title" type="text" class="form-control" required placeholder=" Tarach Community Sand Dam & Solar Pump" />
+            </div>
+
+            <div class="form-group">
+              <label for="inp-proj-ward" class="form-label">Community / Ward *</label>
+              <input id="inp-proj-ward" type="text" class="form-control" required placeholder=" Kakuma Ward 1, Turkana West" />
+            </div>
+
+            <div class="form-group">
+              <label for="inp-proj-sdg" class="form-label">Primary SDG Tag *</label>
+              <select id="inp-proj-sdg" class="form-control">
+                <option value="SDG 13">SDG 13 &mdash; Climate Action</option>
+                <option value="SDG 8">SDG 8 &mdash; Decent Work &amp; Green Jobs</option>
+                <option value="SDG 10">SDG 10 &mdash; Reduced Inequalities</option>
+                <option value="SDG 17">SDG 17 &mdash; Partnerships for Goals</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="inp-proj-households" class="form-label">Households Reached *</label>
+              <input id="inp-proj-households" type="number" min="1" value="17" class="form-control" required />
+            </div>
+
+            <div class="form-group">
+              <label for="inp-proj-jobs" class="form-label">Green Jobs Created *</label>
+              <input id="inp-proj-jobs" type="number" min="0" value="2" class="form-control" required />
+            </div>
+
+            <div class="form-group">
+              <label for="inp-proj-co2" class="form-label">CO₂ Reduced (tons/yr) *</label>
+              <input id="inp-proj-co2" type="number" min="0" value="48" class="form-control" required />
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top:12px;">
+            <label for="inp-proj-evidence" class="form-label">Local Verification Evidence *</label>
+            <input id="inp-proj-evidence" type="text" class="form-control" required placeholder=" Geo-tagged water gauges, cooperative ledger, and 30 household sign-offs" />
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-top:14px; padding-top:12px; border-top:1px solid var(--border-light);">
+            <label style="display:inline-flex; align-items:center; gap:8px; font-size:0.82rem; font-weight:700; cursor:pointer;">
+              <input id="inp-proj-verified" type="checkbox" checked style="width:16px; height:16px; accent-color:var(--emerald-600);" />
+              <span>Mark Evidence as Peer-Verified by Local Network</span>
+            </label>
+            <button type="submit" class="btn btn-primary">+ Add Initiative to Registry</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Filter Bar & Initiative Cards -->
+      <div class="card">
+        <div class="filter-bar">
+          <div class="filter-pills" id="sdg-filter-pills">
+            <button type="button" class="filter-pill active" data-sdg="ALL">All</button>
+            <button type="button" class="filter-pill" data-sdg="SDG 13">SDG 13</button>
+            <button type="button" class="filter-pill" data-sdg="SDG 8">SDG 8</button>
+            <button type="button" class="filter-pill" data-sdg="SDG 10">SDG 10</button>
+            <button type="button" class="filter-pill" data-sdg="SDG 17">SDG 17</button>
+          </div>
+          <button type="button" id="btn-next-to-competency" class="btn btn-secondary btn-sm">
+            Next: Competency &amp; Roadmap &rarr;
+          </button>
+        </div>
+
+        <div id="projects-grid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: COMPETENCY & BRIDGING ROADMAP                             -->
+    <!-- =================================================================== -->
+    <section id="panel-competency" class="tab-panel">
+      <div class="card">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow">Screen 3 &bull; Capacity &amp; Literacy Bridging (Targets 13.3 &amp; 13.b)</span>
+            <h2 class="section-title">Competency Assessment &amp; 3-Phase Bridging Roadmap</h2>
+            <p class="section-desc">
+              Adjust the 1-to-5 competency sliders or +/- stepper buttons across 5 core pillars to update the live SVG Radar Chart, diagnose skill gaps, and check off milestones across the 3-Phase Bridging Roadmap.
+            </p>
+          </div>
+          <div class="mini-kpi" style="min-width:180px; text-align:right;">
+            <div class="mini-kpi-label">Competency</div>
+            <div id="comp-score-big" class="mini-kpi-num" style="color:var(--emerald-700);">0%</div>
+            <div id="comp-tier-text" class="mini-kpi-sub">Foundational</div>
+          </div>
+        </div>
+
+        <div class="split-2">
+          <!-- Left: 5 Competency Sliders -->
+          <div>
+            <h3 style="font-size:0.9rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:12px;">
+              5 Competency Pillars (1–5 Scale)
+            </h3>
+            <div id="competency-sliders-list"></div>
+          </div>
+
+          <!-- Right: Live SVG Radar Chart, Skill-Gap Diagnosis & 3-Phase Roadmap -->
+          <div>
+            <div style="background:var(--bg-subtle); border:1px solid var(--border-light); border-radius:var(--radius-md); padding:16px; margin-bottom:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <h3 style="font-size:0.86rem; font-weight:800; text-transform:uppercase; color:var(--text-secondary);">Live Competency Radar Chart</h3>
+                <span id="comp-gap-badge" class="tag-emerald">Balanced</span>
+              </div>
+
+              <div style="display:flex; justify-content:center;">
+                <svg id="competency-radar-svg" width="330" height="240" viewBox="0 0 330 240" aria-label="Competency Radar Chart"></svg>
+              </div>
+
+              <!-- Automated Skill-Gap Diagnosis Card -->
+              <div id="skill-gap-diagnosis" style="background:#ffffff; border:1px solid var(--border-light); border-radius:var(--radius-sm); padding:12px; margin-top:8px; font-size:0.8rem;"></div>
+            </div>
+
+            <!-- Interactive 3-Phase Bridging Roadmap -->
+            <div style="background:var(--bg-subtle); border:1px solid var(--border-light); border-radius:var(--radius-md); padding:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h3 style="font-size:0.86rem; font-weight:800; text-transform:uppercase; color:var(--text-secondary);">3-Phase Bridging Roadmap</h3>
+                <span id="roadmap-completion-badge" class="tag-emerald">0% Complete</span>
+              </div>
+
+              <div class="phase-tabs" id="roadmap-phase-tabs">
+                <button type="button" class="phase-tab-btn active" data-phase="1">Phase 1: 30-Day Foundation</button>
+                <button type="button" class="phase-tab-btn" data-phase="2">Phase 2: 90-Day Pilot</button>
+                <button type="button" class="phase-tab-btn" data-phase="3">Phase 3: 6-Month Scale</button>
+              </div>
+
+              <div id="roadmap-checklist-container"></div>
+
+              <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+                <button type="button" id="btn-next-to-policy" class="btn btn-primary btn-sm">
+                  Next: National Policy &amp; Finance &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: NATIONAL POLICY & FINANCE ALIGNMENT                          -->
+    <!-- =================================================================== -->
+    <section id="panel-policy" class="tab-panel">
+      <div class="card">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow">Screen 4 &bull; Governance &amp; Climate Finance Bridge (Targets 13.2, 13.a &amp; 13.b)</span>
+            <h2 class="section-title">National Policy &amp; Devolved Climate Finance Alignment</h2>
+            <p class="section-desc">
+              Map ground-level actions to Kenya's <strong>NCCAP III</strong>, <strong>EMCA</strong>, <strong>County Climate Change Funds (CCCF / Ward Committees)</strong>, and <strong>UNFCCC Paris Agreement NDCs</strong>, then generate a concrete finance-unlocking action plan.
+            </p>
+          </div>
+          <div class="mini-kpi" style="min-width:180px; text-align:right;">
+            <div class="mini-kpi-label">Policy Alignment Score</div>
+            <div id="policy-score-big" class="mini-kpi-num" style="color:var(--emerald-700);">0%</div>
+            <div class="mini-kpi-sub">Regulatory &amp; fund readiness</div>
+          </div>
+        </div>
+
+        <div class="split-2">
+          <!-- Left: 4 Policy Compliance Cards -->
+          <div>
+            <h3 style="font-size:0.9rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:12px;">
+              National &amp; Devolved Policy Frameworks
+            </h3>
+            <div id="policy-cards-list"></div>
+          </div>
+
+          <!-- Right: Policy & Climate Finance Action Plan Generator -->
+          <div>
+            <div style="background:var(--bg-subtle); border:1px solid var(--border-light); border-radius:var(--radius-md); padding:18px;">
+              <h3 style="font-size:0.98rem; font-weight:800; margin-bottom:6px;">Policy &amp; Climate Finance Action Plan</h3>
+              <p style="font-size:0.8rem; color:var(--text-secondary); margin:0 0 14px;">
+                Synthesizes concrete governance steps to close compliance gaps and unlock devolved Ward Climate Change Planning Committee (CCCF) and international climate funds (Target 13.a/13.b).
+              </p>
+
+              <button type="button" id="btn-generate-policy-plan" class="btn btn-primary" style="width:100%; margin-bottom:16px;">
+                Generate Policy &amp; Climate Finance Action Plan
+              </button>
+
+              <div id="policy-action-plan-output"></div>
+
+              <div style="display:flex; justify-content:flex-end; margin-top:16px; padding-top:12px; border-top:1px solid var(--border-light);">
+                <button type="button" id="btn-next-to-dossier" class="btn btn-secondary btn-sm">
+                  Next: Validation Dossier &amp; Partnership Hub &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: VALIDATION DOSSIER & PARTNERSHIP HUB                         -->
+    <!-- =================================================================== -->
+    <section id="panel-dossier" class="tab-panel">
+      <!-- Aggregated Validation Summary -->
+      <div class="card">
+        <div class="section-header-row" style="padding-bottom:16px; border-bottom:1px solid var(--border-light);">
+          <div>
+            <span class="tag-emerald" style="margin-bottom:6px; display:inline-block;">SCREEN 5 &bull; VALIDATION DOSSIER &amp; PARTNERSHIP HUB</span>
+            <h2 class="section-title">Planet Is Our Home &mdash; Live Validation Dossier</h2>
+            <p id="report-subtitle" class="section-desc">
+              Aggregated ground-truth problem verification, local action metrics, AI competency readiness, and national policy alignment across UN SDGs 13, 8, 10 &amp; 17.
+            </p>
+          </div>
+
+          <div class="no-print" style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" id="btn-copy-brief" class="btn btn-primary">
+              Copy Partnership &amp; Project Brief
+            </button>
+            <button type="button" id="btn-print-pdf" class="btn btn-outline">
+              Print / Save PDF Dossier
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Live Summary KPIs -->
+        <div class="kpi-grid-4" style="margin:20px 0;">
+          <div class="mini-kpi">
+            <div class="mini-kpi-label">1. Problem Verification</div>
+            <div id="rep-kpi-prob" class="mini-kpi-num">0%</div>
+            <div id="rep-sub-prob" class="mini-kpi-sub">0 / 6 verified</div>
+          </div>
+          <div class="mini-kpi">
+            <div class="mini-kpi-label">2. Local Initiatives Verified</div>
+            <div id="rep-kpi-local" class="mini-kpi-num">0 / 0</div>
+            <div id="rep-sub-local" class="mini-kpi-sub">0% readiness</div>
+          </div>
+          <div class="mini-kpi">
+            <div class="mini-kpi-label">3. Competency Score</div>
+            <div id="rep-kpi-comp" class="mini-kpi-num">0%</div>
+            <div id="rep-sub-comp" class="mini-kpi-sub">0% roadmap complete</div>
+          </div>
+          <div class="mini-kpi">
+            <div class="mini-kpi-label">4. Policy Alignment</div>
+            <div id="rep-kpi-policy" class="mini-kpi-num">0%</div>
+            <div id="rep-sub-policy" class="mini-kpi-sub">0 / 4 aligned</div>
+          </div>
+        </div>
+
+        <!-- Split: Mission Partnership & Collaboration Inquiry + Community Validator Sign-off -->
+        <div class="split-2">
+          <!-- Left: Mission Partnership & Collaboration Inquiry Card -->
+          <div style="background:var(--emerald-50); border:1.5px solid var(--emerald-200); border-radius:var(--radius-md); padding:20px;">
+            <span class="eyebrow">For Employers, NGOs, Climate-Tech Founders &amp; Grant Partners</span>
+            <h3 style="font-size:1.1rem; font-weight:800; color:var(--emerald-900); margin-bottom:6px;">
+              Mission Partnership &amp; Collaboration Inquiry
+            </h3>
+            <p style="font-size:0.82rem; color:var(--text-secondary); margin:0 0 14px;">
+              Select a collaboration track below to build a custom partnership commitment brief or reach out directly regarding hiring, fellowships, or field deployment support.
+            </p>
+
+            <label class="form-label" style="display:block; margin-bottom:6px;">Select Partnership Role / Track:</label>
+            <div class="track-selector-grid" id="partner-track-grid">
+              <button type="button" class="partner-track-btn selected" data-track="Technical Co-Builder">
+                1. Technical Co-Builder
+              </button>
+              <button type="button" class="partner-track-btn" data-track="Climate Finance / Grant Partner">
+                2. Climate Finance / Grant Partner
+              </button>
+              <button type="button" class="partner-track-btn" data-track="Local Field Implementation Partner">
+                3. Local Field Implementation Partner
+              </button>
+              <button type="button" class="partner-track-btn" data-track="Hiring / Fellowship Opportunity">
+                4. Hiring / Fellowship Opportunity
+              </button>
+            </div>
+
+            <form id="form-partner-inquiry">
+              <div class="form-grid" style="grid-template-columns:1fr 1fr; margin-bottom:10px;">
+                <div class="form-group">
+                  <label for="inp-partner-name" class="form-label">Your Name &amp; Title *</label>
+                  <input id="inp-partner-name" type="text" class="form-control" required placeholder=" Isaac Idris, Climate Lead" />
+                </div>
+                <div class="form-group">
+                  <label for="inp-partner-org" class="form-label">Organization / Team *</label>
+                  <input id="inp-partner-org" type="text" class="form-control" required placeholder="Kakumaopportunityhub(KOH) / GreenHornets / Resilience Lab" />
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom:12px;">
+                <label for="inp-partner-note" class="form-label">Collaboration Commitment / Support Scope *</label>
+                <textarea id="inp-partner-note" rows="3" class="form-control" required placeholder="Describe how you would like to collaborate, co-build, fund, or hire around Planet Is Our Home..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-dark-green" style="width:100%;">
+                Generate &amp; Log Partnership Commitment
+              </button>
+            </form>
+
+            <div id="partner-commitment-output" style="margin-top:14px;"></div>
+          </div>
+
+          <!-- Right: Community Validator Sign-off & Ground Evidence Checklist -->
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div style="background:var(--bg-subtle); border:1px solid var(--border-light); border-radius:var(--radius-md); padding:18px;">
+              <h3 style="font-size:0.95rem; font-weight:800; margin-bottom:6px;">
+                Community Validator Sign-Off
+              </h3>
+              <p style="font-size:0.8rem; color:var(--text-secondary); margin:0 0 12px;">
+                Attest that the ground problems, field interventions, and policy mappings reflect authentic community verification.
+              </p>
+
+              <form id="form-signoff">
+                <div class="form-group" style="margin-bottom:9px;">
+                  <label for="inp-sign-name" class="form-label">Validator Full Name *</label>
+                  <input id="inp-sign-name" type="text" class="form-control" required placeholder="Isaac Idris Kunda" />
+                </div>
+                <div class="form-group" style="margin-bottom:9px;">
+                  <label for="inp-sign-role" class="form-label">Role / Local Network *</label>
+                  <input id="inp-sign-role" type="text" class="form-control" required placeholder="Coordinator, Kakuma Climate Resilience Network" />
+                </div>
+                <div class="form-group" style="margin-bottom:12px;">
+                  <label for="inp-sign-ward" class="form-label">Ward / County Location *</label>
+                  <input id="inp-sign-ward" type="text" class="form-control" required placeholder="Kakuma Ward 1, Turkana West" />
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">
+                  Sign-Off &amp; Certify Dossier
+                </button>
+              </form>
+
+              <div id="signoff-status-card" style="margin-top:12px; font-size:0.8rem;"></div>
+            </div>
+
+            <!-- Compact Verified Evidence Digest -->
+            <div style="background:var(--bg-subtle); border:1px solid var(--border-light); border-radius:var(--radius-md); padding:16px;">
+              <h4 style="font-size:0.82rem; font-weight:800; text-transform:uppercase; color:var(--text-secondary); margin-bottom:10px;">
+                Ground-Truth Problem Status Digest
+              </h4>
+              <div id="report-evidence-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;">
+      <span><strong>Planet Is Our Home</strong> &bull; Track 3 Validation &amp; Partnership Platform (Local Networks &amp; Experience Hackathon)</span>
+      <span>UN SDG 13 (Climate Action) &bull; SDG 8 (Decent Work) &bull; SDG 10 (Reduced Inequalities) &bull; SDG 17 (Partnerships)</span>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SELF-CONTAINED VANILLA JAVASCRIPT ENGINE                              -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------------------------------------------------------------------
+      // 1. INITIAL DATA MODELS
+      // ---------------------------------------------------------------------
+      const DEFAULT_PROBLEMS = [
+        {
+          id: 'prob-1',
+          code: '01',
+          title: 'Rising Greenhouse Gas Emissions',
+          sdgTag: 'SDG 13 & SDG 8',
+          evidence: 'High reliance on firewood, charcoal, and diesel generators due to limited off-grid clean energy.',
+          verified: false
+        },
+        {
+          id: 'prob-2',
+          code: '02',
+          title: 'Extreme Weather & Disasters',
+          sdgTag: 'SDG 13.1 & SDG 10',
+          evidence: 'Multi-season droughts punctuated by destructive flash floods along seasonal riverbeds (lagas).',
+          verified: false
+        },
+        {
+          id: 'prob-3',
+          code: '03',
+          title: 'Water & Food Insecurity',
+          sdgTag: 'SDG 13 & SDG 10',
+          evidence: 'Erratic rainfall, depleted rangeland pasture, and post-harvest losses threatening household nutrition.',
+          verified: false
+        },
+        {
+          id: 'prob-4',
+          code: '04',
+          title: 'Policy & Planning Gaps',
+          sdgTag: 'SDG 13.2 & SDG 17',
+          evidence: 'Disconnect between national climate frameworks and ward-level land-use and drainage budgets.',
+          verified: false
+        },
+        {
+          id: 'prob-5',
+          code: '05',
+          title: 'Low Climate Literacy & Preparedness',
+          sdgTag: 'SDG 13.3 & SDG 8',
+          evidence: 'Seasonal weather alerts rarely reach pastoralist and host communities in local languages.',
+          verified: false
+        },
+        {
+          id: 'prob-6',
+          code: '06',
+          title: 'Unequal Finance & Local Capacity',
+          sdgTag: 'SDG 13.a/b & SDG 10',
+          evidence: 'Grassroots networks lack standardized verification records to unlock county and international climate funds.',
+          verified: false
+        }
+      ];
+
+      const SDG_MATRIX = [
+        {
+          id: 'sdg-13',
+          badge: 'UN SDG 13',
+          color: '#047857',
+          title: 'Climate Action',
+          summary: 'Strengthens local hazard resilience while cutting greenhouse gas emissions.',
+          indicators: 'Targets 13.1 (Resilience), 13.2 (Policy Integration), 13.3 (Climate Literacy), 13.a/b (Finance & Local Capacity).',
+          metric: 'Verified CO₂e tons reduced, flood channels cleared, and early-warning reach.'
+        },
+        {
+          id: 'sdg-8',
+          badge: 'UN SDG 8',
+          color: '#be123c',
+          title: 'Decent Work & Green Jobs',
+          summary: 'Transforms ecosystem restoration into dignified youth and cooperative livelihoods.',
+          indicators: 'Targets 8.3 (Green Micro-Enterprises) & 8.5 (Productive Youth & Women Employment).',
+          metric: 'Number of sustained green jobs in solar micro-grids, nurseries, and circular waste.'
+        },
+        {
+          id: 'sdg-10',
+          badge: 'UN SDG 10',
+          color: '#7e22ce',
+          title: 'Reduced Inequalities',
+          summary: 'Centers arid, marginalized, and host-refugee communities most exposed to climate shocks.',
+          indicators: 'Targets 10.2 (Inclusive Governance) & 10.b (Targeted Financial Flows to Vulnerable Areas).',
+          metric: 'Share of adaptation leadership and resources governed by women, youth, and ASAL wards.'
+        },
+        {
+          id: 'sdg-17',
+          badge: 'UN SDG 17',
+          color: '#1d4ed8',
+          title: 'Partnerships for Goals',
+          summary: 'Bridges grassroots evidence directly into devolved county funds and national ministries.',
+          indicators: 'Targets 17.16 (Multi-Stakeholder Partnerships) & 17.18 (Disaggregated Local Data).',
+          metric: 'Active data-sharing MoUs and co-financed projects between local networks and institutions.'
+        }
+      ];
+
+      const DEFAULT_COMPETENCIES = [
+        { id: 'comp-1', short: 'Early Warning', label: 'Climate Data & Early Warning Literacy', score: 2 },
+        { id: 'comp-2', short: 'GIS & Digital', label: 'Low-Bandwidth Digital & GIS Mapping', score: 2 },
+        { id: 'comp-3', short: 'Nature & Water', label: 'Nature-Based Solutions & Water Harvesting Tech', score: 2 },
+        { id: 'comp-4', short: 'Carbon & Green', label: 'Green Enterprise & Carbon Accounting', score: 1 },
+        { id: 'comp-5', short: 'Policy & Grants', label: 'Policy & Grant Readiness', score: 2 }
+      ];
+
+      const DEFAULT_ROADMAP = [
+        { id: 'rm-1', phase: 1, text: 'Translate seasonal weather forecasts into local languages & SMS/radio alerts', done: false },
+        { id: 'rm-2', phase: 1, text: 'Complete participatory ward-level hazard & water-point baseline mapping', done: false },
+        { id: 'rm-3', phase: 2, text: 'Train 25 youth stewards in offline GPS/GIS photo-logging & soil moisture tracking', done: false },
+        { id: 'rm-4', phase: 2, text: 'Deploy standardized SOPs for sand dams, agroforestry nurseries & solar micro-grids', done: false },
+        { id: 'rm-5', phase: 3, text: 'Package verified CO₂e and household metrics into a CCCF / GCF funding proposal', done: false },
+        { id: 'rm-6', phase: 3, text: 'Formalize data-sharing partnership with County Environment Directorate (SDG 17)', done: false }
+      ];
+
+      const DEFAULT_POLICIES = [
+        {
+          id: 'pol-1',
+          code: 'NCCAP III',
+          title: 'Kenya National Climate Change Action Plan (NCCAP III)',
+          desc: 'Aligns community water harvesting, dryland agroforestry, and disaster risk reduction with national adaptation priorities.',
+          status: 'Gap Identified'
+        },
+        {
+          id: 'pol-2',
+          code: 'EMCA',
+          title: 'Environmental Management and Co-ordination Act (EMCA)',
+          desc: 'Ensures riparian buffer protection, waste circularity, and local environmental audits meet statutory standards.',
+          status: 'Gap Identified'
+        },
+        {
+          id: 'pol-3',
+          code: 'CCCF / WCCPC',
+          title: 'County Climate Change Funds & Ward Climate Planning Committees',
+          desc: 'Unlocks devolved county climate finance directly for ward-validated community resilience projects (SDG 10 & 13.a).',
+          status: 'Gap Identified'
+        },
+        {
+          id: 'pol-4',
+          code: 'UNFCCC NDCs',
+          title: 'UNFCCC Paris Agreement Nationally Determined Contributions',
+          desc: 'Aggregates grassroots CO₂e reductions and tree survival metrics into transparent national climate reporting.',
+          status: 'Gap Identified'
+        }
+      ];
+
+      const state = {
+        activeTab: 'overview',
+        networkName: 'Unassigned Local Network',
+        isSampleLoaded: false,
+        problems: JSON.parse(JSON.stringify(DEFAULT_PROBLEMS)),
+        expandedSdgId: 'sdg-13',
+        projects: [],
+        sdgFilter: 'ALL',
+        competencies: JSON.parse(JSON.stringify(DEFAULT_COMPETENCIES)),
+        activePhase: 1,
+        roadmap: JSON.parse(JSON.stringify(DEFAULT_ROADMAP)),
+        policies: JSON.parse(JSON.stringify(DEFAULT_POLICIES)),
+        policyPlanGenerated: false,
+        selectedPartnerTrack: 'Technical Co-Builder',
+        partnerCommitment: null,
+        signOff: { name: '', role: '', ward: '', date: '' },
+        modalTarget: null
+      };
+
+      // ---------------------------------------------------------------------
+      // 2. TOAST & MODAL CONTROLS
+      // ---------------------------------------------------------------------
+      function showToast(message) {
+        const stack = document.getElementById('toast-stack');
+        if (!stack) return;
+        const item = document.createElement('div');
+        item.className = 'toast-item';
+        item.textContent = message;
+        stack.appendChild(item);
+        setTimeout(() => {
+          item.style.opacity = '0';
+          item.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => item.remove(), 260);
+        }, 2800);
+      }
+
+      function openEvidenceModal(type, id) {
+        const modal = document.getElementById('evidence-modal');
+        const subtitle = document.getElementById('modal-subtitle');
+        const input = document.getElementById('modal-evidence-input');
+        state.modalTarget = { type, id };
+
+        if (type === 'problem') {
+          const prob = state.problems.find(p => p.id === id);
+          if (!prob) return;
+          subtitle.textContent = `Problem ${prob.code}: ${prob.title}`;
+          input.value = prob.evidence;
+        } else if (type === 'project') {
+          const proj = state.projects.find(p => p.id === id);
+          if (!proj) return;
+          subtitle.textContent = `Initiative: ${proj.title} (${proj.ward})`;
+          input.value = proj.evidence;
+        }
+
+        modal.classList.add('open');
+        input.focus();
+      }
+
+      function closeEvidenceModal() {
+        document.getElementById('evidence-modal').classList.remove('open');
+        state.modalTarget = null;
+      }
+
+      function saveEvidenceModal() {
+        if (!state.modalTarget) return;
+        const val = document.getElementById('modal-evidence-input').value.trim();
+        if (!val) {
+          showToast('Please enter field evidence text before saving.');
+          return;
+        }
+
+        if (state.modalTarget.type === 'problem') {
+          state.problems = state.problems.map(p =>
+            p.id === state.modalTarget.id ? { ...p, evidence: val, verified: true } : p
+          );
+          showToast('Saved & verified ground-truth problem evidence.');
+        } else if (state.modalTarget.type === 'project') {
+          state.projects = state.projects.map(p =>
+            p.id === state.modalTarget.id ? { ...p, evidence: val } : p
+          );
+          showToast('Updated local initiative verification evidence.');
+        }
+
+        closeEvidenceModal();
+        renderAll();
+      }
+
+      // ---------------------------------------------------------------------
+      // 3. LIVE SCORE CALCULATION ENGINE
+      // ---------------------------------------------------------------------
+      function calculateMetrics() {
+        const verifiedProbs = state.problems.filter(p => p.verified).length;
+        const probPct = Math.round((verifiedProbs / state.problems.length) * 100);
+
+        const totalProjects = state.projects.length;
+        const verifiedProjects = state.projects.filter(p => p.verified).length;
+        let localPct = 0;
+        if (totalProjects > 0) {
+          const countScore = Math.min(totalProjects / 3, 1) * 50;
+          const verifyScore = (verifiedProjects / totalProjects) * 50;
+          localPct = Math.round(countScore + verifyScore);
+        }
+
+        const compSum = state.competencies.reduce((acc, c) => acc + c.score, 0);
+        const compBase = (compSum / (state.competencies.length * 5)) * 70;
+        const doneRoad = state.roadmap.filter(r => r.done).length;
+        const roadPct = Math.round((doneRoad / state.roadmap.length) * 100);
+        const compPct = Math.round(compBase + (roadPct * 0.3));
+
+        const alignedCount = state.policies.filter(p => p.status === 'Aligned').length;
+        const progressCount = state.policies.filter(p => p.status === 'In Progress').length;
+        const policyPct = Math.round(((alignedCount * 1 + progressCount * 0.5) / state.policies.length) * 100);
+
+        const overallPct = Math.round((probPct * 0.25) + (localPct * 0.30) + (compPct * 0.20) + (policyPct * 0.25));
+
+        return {
+          verifiedProbs,
+          totalProbs: state.problems.length,
+          probPct,
+          totalProjects,
+          verifiedProjects,
+          localPct,
+          compPct,
+          roadPct,
+          alignedCount,
+          totalPolicies: state.policies.length,
+          policyPct,
+          overallPct
+        };
+      }
+
+      // ---------------------------------------------------------------------
+      // 4. SAMPLE PROFILE & RESET
+      // ---------------------------------------------------------------------
+      function loadSampleProfile() {
+        state.isSampleLoaded = true;
+        state.networkName = 'Kakuma / Turkana West Local Climate Resilience Network (ASAL Zone)';
+        state.problems = DEFAULT_PROBLEMS.map(p => ({ ...p, verified: true }));
+        state.projects = [
+          {
+            id: 'proj-k1',
+            title: 'Tarach Sub-Surface Sand Dam & Rainwater Harvesting Pans',
+            ward: 'Kakuma Ward 1, Turkana West',
+            sdg: 'SDG 13',
+            households: 360,
+            jobs: 30,
+            co2: 68,
+            evidence: 'Geo-tagged water depth gauges, 48 household water logs, and Ward Climate Committee sign-off.',
+            verified: true
+          },
+          {
+            id: 'proj-k2',
+            title: 'Dryland Agroforestry & Drought-Tolerant Sorghum Co-op',
+            ward: 'Kalobeyei Host & Settlement Zone',
+            sdg: 'SDG 8',
+            households: 280,
+            jobs: 45,
+            co2: 118,
+            evidence: '4,500 indigenous seedlings tracked at 87% survival; youth & women cooperative sales ledger.',
+            verified: true
+          },
+          {
+            id: 'proj-k3',
+            title: 'Solar Cold-Storage Micro-Grid & Clean Briquette Hub',
+            ward: 'Kakuma Market Corridor',
+            sdg: 'SDG 13',
+            households: 210,
+            jobs: 24,
+            co2: 152,
+            evidence: 'Replaced 19 tons/month of firewood; metered solar cold-storage receipts and carbon logbook.',
+            verified: true
+          },
+          {
+            id: 'proj-k4',
+            title: 'Laga Flash-Flood Channel Clearing & Circular Paver Works',
+            ward: 'Laga Riparian Ward, Turkana West',
+            sdg: 'SDG 10',
+            households: 430,
+            jobs: 38,
+            co2: 54,
+            evidence: '2.6 km storm channels cleared pre-rains; 64% women and youth cooperative governance.',
+            verified: true
+          }
+        ];
+
+        state.competencies = [
+          { id: 'comp-1', short: 'Early Warning', label: 'Climate Data & Early Warning Literacy', score: 4 },
+          { id: 'comp-2', short: 'GIS & Digital', label: 'Low-Bandwidth Digital & GIS Mapping', score: 3 },
+          { id: 'comp-3', short: 'Nature & Water', label: 'Nature-Based Solutions & Water Harvesting Tech', score: 5 },
+          { id: 'comp-4', short: 'Carbon & Green', label: 'Green Enterprise & Carbon Accounting', score: 4 },
+          { id: 'comp-5', short: 'Policy & Grants', label: 'Policy & Grant Readiness', score: 4 }
+        ];
+
+        state.roadmap = DEFAULT_ROADMAP.map((r, idx) => ({ ...r, done: idx < 5 }));
+
+        state.policies = [
+          { ...DEFAULT_POLICIES[0], status: 'Aligned' },
+          { ...DEFAULT_POLICIES[1], status: 'Aligned' },
+          { ...DEFAULT_POLICIES[2], status: 'In Progress' },
+          { ...DEFAULT_POLICIES[3], status: 'Aligned' }
+        ];
+        state.policyPlanGenerated = true;
+
+        state.signOff = {
+          name: 'Amina Lokiru',
+          role: 'Coordinator, Kakuma / Turkana West Climate Resilience Network',
+          ward: 'Kakuma Ward 1, Turkana West',
+          date: 'Certified Nov 26, 2026'
+        };
+
+        document.getElementById('inp-sign-name').value = state.signOff.name;
+        document.getElementById('inp-sign-role').value = state.signOff.role;
+        document.getElementById('inp-sign-ward').value = state.signOff.ward;
+
+        const banner = document.getElementById('profile-banner');
+        banner.classList.remove('hidden');
+        document.getElementById('banner-network-name').textContent = state.networkName;
+
+        renderAll();
+        showToast('Loaded Kakuma / Turkana West sample profile across all 5 screens!');
+      }
+
+      function resetData() {
+        state.isSampleLoaded = false;
+        state.networkName = 'Unassigned Local Network';
+        state.problems = JSON.parse(JSON.stringify(DEFAULT_PROBLEMS));
+        state.projects = [];
+        state.sdgFilter = 'ALL';
+        state.competencies = JSON.parse(JSON.stringify(DEFAULT_COMPETENCIES));
+        state.activePhase = 1;
+        state.roadmap = JSON.parse(JSON.stringify(DEFAULT_ROADMAP));
+        state.policies = JSON.parse(JSON.stringify(DEFAULT_POLICIES));
+        state.policyPlanGenerated = false;
+        state.partnerCommitment = null;
+        state.signOff = { name: '', role: '', ward: '', date: '' };
+
+        document.getElementById('inp-sign-name').value = '';
+        document.getElementById('inp-sign-role').value = '';
+        document.getElementById('inp-sign-ward').value = '';
+        document.getElementById('inp-partner-name').value = '';
+        document.getElementById('inp-partner-org').value = '';
+        document.getElementById('inp-partner-note').value = '';
+        document.getElementById('profile-banner').classList.add('hidden');
+
+        renderAll();
+        showToast('All platform data reset to baseline.');
+      }
+
+      // ---------------------------------------------------------------------
+      // 5. TAB NAVIGATION
+      // ---------------------------------------------------------------------
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+        });
+
+        document.querySelectorAll('.tab-panel').forEach(panel => {
+          panel.classList.toggle('active', panel.id === `panel-${tabName}`);
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        renderAll();
+      }
+
+      // ---------------------------------------------------------------------
+      // 6. RENDER FUNCTIONS
+      // ---------------------------------------------------------------------
+      function renderOverview(metrics) {
+        document.getElementById('header-score').textContent = `${metrics.overallPct}%`;
+        document.getElementById('snap-problems').textContent = `${metrics.verifiedProbs} / ${metrics.totalProbs}`;
+        document.getElementById('snap-projects').textContent = `${metrics.verifiedProjects} / ${metrics.totalProjects}`;
+        document.getElementById('snap-competency').textContent = `${metrics.compPct}%`;
+        document.getElementById('snap-policy').textContent = `${metrics.policyPct}%`;
+        document.getElementById('snap-overall-text').textContent = `${metrics.overallPct}%`;
+        document.getElementById('snap-overall-bar').style.width = `${metrics.overallPct}%`;
+
+        // 6-Problem Ground-Truth Evidence Grid
+        const grid = document.getElementById('problems-grid');
+        grid.innerHTML = state.problems.map(prob => `
+          <div class="problem-card ${prob.verified ? 'verified' : ''}">
+            <div>
+              <div class="card-top-meta">
+                <span class="tag-emerald">Problem ${prob.code}</span>
+                <span class="tag-gray">${prob.sdgTag}</span>
+              </div>
+              <h3 style="font-size:1rem; font-weight:800;">${prob.title}</h3>
+              <div class="evidence-box">
+                <strong>Local Evidence:</strong> ${prob.evidence}
+              </div>
+            </div>
+            <div class="card-btn-row">
+              <button type="button" class="btn ${prob.verified ? 'btn-primary' : 'btn-outline'} btn-sm" style="flex:1;" data-action="toggle-problem" data-id="${prob.id}">
+                ${prob.verified ? '&#10003; Verified on Ground' : 'Verify on Ground'}
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" data-action="edit-problem-evidence" data-id="${prob.id}">
+                Edit Field Notes
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        // 4-SDG Alignment Matrix
+        const sdgGrid = document.getElementById('sdg-cards-grid');
+        sdgGrid.innerHTML = SDG_MATRIX.map(sdg => {
+          const isOpen = state.expandedSdgId === sdg.id;
+          return `
+            <button type="button" class="sdg-card ${isOpen ? 'expanded' : ''}" data-action="toggle-sdg-card" data-id="${sdg.id}">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                  <span class="sdg-badge" style="background:${sdg.color};">${sdg.badge}</span>
+                  <span style="font-size:0.74rem; font-weight:700; color:var(--text-muted);">${isOpen ? 'Hide ▲' : 'Indicators ▼'}</span>
+                </div>
+                <h3 style="font-size:1rem; font-weight:800; margin-bottom:4px;">${sdg.title}</h3>
+                <p style="font-size:0.8rem; color:var(--text-secondary); margin:0;">${sdg.summary}</p>
+              </div>
+              ${isOpen ? `
+                <div class="sdg-detail-drawer">
+                  <p style="margin:0 0 6px;"><strong>UN Targets:</strong> ${sdg.indicators}</p>
+                  <p style="margin:0; color:var(--emerald-800);"><strong>Local Indicator:</strong> ${sdg.metric}</p>
+                </div>
+              ` : ''}
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderLocalManagement() {
+        const total = state.projects.length;
+        const verified = state.projects.filter(p => p.verified).length;
+        const verifyPct = total > 0 ? Math.round((verified / total) * 100) : 0;
+        const households = state.projects.reduce((s, p) => s + Number(p.households || 0), 0);
+        const jobs = state.projects.reduce((s, p) => s + Number(p.jobs || 0), 0);
+        const co2 = state.projects.reduce((s, p) => s + Number(p.co2 || 0), 0);
+
+        document.getElementById('kpi-proj-verified-big').textContent = `${verified} / ${total}`;
+        document.getElementById('kpi-proj-verified').textContent = `${verifyPct}% peer-verified`;
+        document.getElementById('kpi-proj-households').textContent = households.toLocaleString();
+        document.getElementById('kpi-proj-jobs').textContent = jobs.toLocaleString();
+        document.getElementById('kpi-proj-co2').textContent = `${co2.toLocaleString()} tons`;
+
+        document.querySelectorAll('#sdg-filter-pills .filter-pill').forEach(pill => {
+          pill.classList.toggle('active', pill.getAttribute('data-sdg') === state.sdgFilter);
+        });
+
+        const filtered = state.sdgFilter === 'ALL'
+          ? state.projects
+          : state.projects.filter(p => p.sdg === state.sdgFilter);
+
+        const grid = document.getElementById('projects-grid');
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div style="grid-column:1/-1; text-align:center; padding:32px 16px; background:var(--bg-subtle); border:1.5px dashed var(--border-strong); border-radius:var(--radius-md);">
+              <p style="font-weight:800; margin:0 0 6px;">No initiatives registered under "${state.sdgFilter}" yet.</p>
+              <p style="font-size:0.82rem; color:var(--text-secondary); margin:0 0 14px;">Register a new local initiative above or load the Kakuma / Turkana West sample profile.</p>
+              <button type="button" class="btn btn-primary btn-sm" data-action="trigger-sample">Load Sample Environmental Profile</button>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(proj => {
+          const pct = proj.verified ? 100 : 55;
+          return `
+            <div class="problem-card ${proj.verified ? 'verified' : ''}">
+              <div>
+                <div class="card-top-meta">
+                  <span class="tag-emerald">${proj.sdg}</span>
+                  <span class="tag-gray">${proj.ward}</span>
+                </div>
+                <h3 style="font-size:1.02rem; font-weight:800;">${proj.title}</h3>
+                <div class="evidence-box">
+                  <strong>Verification Evidence:</strong> ${proj.evidence}
+                </div>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:0.72rem; font-weight:700; color:var(--text-muted);">
+                  <span>Verification Progress</span>
+                  <span>${pct}%</span>
+                </div>
+                <div class="progress-track" style="height:7px;">
+                  <div class="progress-fill" style="width:${pct}%;"></div>
+                </div>
+
+                <div class="project-metrics-strip">
+                  <div><span style="display:block; color:var(--text-muted); font-size:0.68rem;">Households</span><strong>${proj.households}</strong></div>
+                  <div><span style="display:block; color:var(--text-muted); font-size:0.68rem;">Green Jobs</span><strong>${proj.jobs}</strong></div>
+                  <div><span style="display:block; color:var(--text-muted); font-size:0.68rem;">CO₂e / yr</span><strong style="color:var(--emerald-700);">${proj.co2} t</strong></div>
+                </div>
+
+                <div class="card-btn-row">
+                  <button type="button" class="btn ${proj.verified ? 'btn-primary' : 'btn-outline'} btn-sm" style="flex:1;" data-action="toggle-project-verify" data-id="${proj.id}">
+                    ${proj.verified ? '&#10003; Evidence Verified' : 'Verify Evidence'}
+                  </button>
+                  <button type="button" class="btn btn-outline btn-sm" data-action="edit-project-evidence" data-id="${proj.id}">
+                    Edit Field Notes
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderRadarSvg() {
+        const svg = document.getElementById('competency-radar-svg');
+        if (!svg) return;
+        const cx = 165;
+        const cy = 120;
+        const maxR = 76;
+        const n = state.competencies.length;
+
+        let ringsHtml = '';
+        for (let level = 1; level <= 5; level++) {
+          const r = (maxR / 5) * level;
+          const pts = [];
+          for (let i = 0; i < n; i++) {
+            const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
+            pts.push(`${(cx + r * Math.cos(angle)).toFixed(1)},${(cy + r * Math.sin(angle)).toFixed(1)}`);
+          }
+          ringsHtml += `<polygon points="${pts.join(' ')}" fill="none" stroke="#cbd5e1" stroke-width="1" />`;
+        }
+
+        let axesHtml = '';
+        const dataPts = [];
+        state.competencies.forEach((c, i) => {
+          const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
+          const xEnd = cx + maxR * Math.cos(angle);
+          const yEnd = cy + maxR * Math.sin(angle);
+          axesHtml += `<line x1="${cx}" y1="${cy}" x2="${xEnd.toFixed(1)}" y2="${yEnd.toFixed(1)}" stroke="#cbd5e1" stroke-width="1" />`;
+
+          const rVal = (maxR / 5) * c.score;
+          const vx = cx + rVal * Math.cos(angle);
+          const vy = cy + rVal * Math.sin(angle);
+          dataPts.push(`${vx.toFixed(1)},${vy.toFixed(1)}`);
+
+          const lx = cx + (maxR + 24) * Math.cos(angle);
+          const ly = cy + (maxR + 17) * Math.sin(angle);
+          axesHtml += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#334155">${c.short} (${c.score})</text>`;
+        });
+
+        const dataPolygon = `<polygon points="${dataPts.join(' ')}" fill="rgba(5, 150, 105, 0.25)" stroke="#047857" stroke-width="2.5" />`;
+        svg.innerHTML = ringsHtml + axesHtml + dataPolygon;
+      }
+
+      function renderCompetency(metrics) {
+        document.getElementById('comp-score-big').textContent = `${metrics.compPct}%`;
+        document.getElementById('comp-tier-text').textContent =
+          metrics.compPct >= 80 ? 'Resilience Leader' : metrics.compPct >= 55 ? 'Growing Practitioner' : 'Foundational Stage';
+
+        const sorted = [...state.competencies].sort((a, b) => a.score - b.score);
+        const lowest = sorted[0];
+        const highest = sorted[sorted.length - 1];
+        document.getElementById('comp-gap-badge').textContent = `Priority Gap: ${lowest.short} (${lowest.score}/5)`;
+
+        document.getElementById('skill-gap-diagnosis').innerHTML = `
+          <div style="font-weight:800; color:var(--emerald-900); margin-bottom:4px;">Automated Skill-Gap Diagnosis:</div>
+          <div style="color:var(--text-secondary);">
+            Strongest pillar is <strong>${highest.label} (${highest.score}/5)</strong>. Priority capacity bridge needed in <strong>${lowest.label} (${lowest.score}/5)</strong> &mdash; addressed through Phase ${lowest.score <= 2 ? '1 &amp; 2' : '2 &amp; 3'} training modules below.
+          </div>
+        `;
+
+        // Sliders + Steppers
+        const list = document.getElementById('competency-sliders-list');
+        list.innerHTML = state.competencies.map(c => `
+          <div class="slider-card">
+            <div class="slider-header">
+              <label for="rng-${c.id}" style="font-size:0.84rem; font-weight:700;">${c.label}</label>
+              <span class="tag-emerald">${c.score} / 5</span>
+            </div>
+            <div class="stepper-controls">
+              <button type="button" class="step-btn" data-action="step-comp" data-id="${c.id}" data-delta="-1" aria-label="Decrease ${c.label}">&minus;</button>
+              <input id="rng-${c.id}" type="range" min="1" max="5" value="${c.score}" data-action="slide-comp" data-id="${c.id}" />
+              <button type="button" class="step-btn" data-action="step-comp" data-id="${c.id}" data-delta="1" aria-label="Increase ${c.label}">+</button>
+            </div>
+          </div>
+        `).join('');
+
+        renderRadarSvg();
+
+        // 3-Phase Roadmap
+        document.getElementById('roadmap-completion-badge').textContent = `${metrics.roadPct}% Complete`;
+        document.querySelectorAll('#roadmap-phase-tabs .phase-tab-btn').forEach(btn => {
+          btn.classList.toggle('active', Number(btn.getAttribute('data-phase')) === state.activePhase);
+        });
+
+        const phaseItems = state.roadmap.filter(r => r.phase === state.activePhase);
+        document.getElementById('roadmap-checklist-container').innerHTML = phaseItems.map(item => `
+          <div class="checklist-item ${item.done ? 'checked' : ''}" role="button" tabindex="0" data-action="toggle-roadmap" data-id="${item.id}">
+            <input type="checkbox" ${item.done ? 'checked' : ''} style="margin-top:2px; width:16px; height:16px; accent-color:var(--emerald-600); pointer-events:none;" />
+            <span style="font-size:0.82rem; font-weight:600; ${item.done ? 'text-decoration:line-through; color:var(--text-muted);' : ''}">${item.text}</span>
+          </div>
+        `).join('');
+      }
+
+      function renderPolicy(metrics) {
+        document.getElementById('policy-score-big').textContent = `${metrics.policyPct}%`;
+
+        document.getElementById('policy-cards-list').innerHTML = state.policies.map(pol => `
+          <div class="policy-card">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+              <span class="tag-emerald">${pol.code}</span>
+              <h4 style="font-size:0.95rem; font-weight:800;">${pol.title}</h4>
+            </div>
+            <p style="font-size:0.8rem; color:var(--text-secondary); margin:0;">${pol.desc}</p>
+            <div class="status-pill-group">
+              <button type="button" class="status-choice ${pol.status === 'Aligned' ? 'selected-aligned' : ''}" data-action="set-policy-status" data-id="${pol.id}" data-status="Aligned">
+                &#10003; Aligned
+              </button>
+              <button type="button" class="status-choice ${pol.status === 'In Progress' ? 'selected-progress' : ''}" data-action="set-policy-status" data-id="${pol.id}" data-status="In Progress">
+                In Progress
+              </button>
+              <button type="button" class="status-choice ${pol.status === 'Gap Identified' ? 'selected-gap' : ''}" data-action="set-policy-status" data-id="${pol.id}" data-status="Gap Identified">
+                Gap Identified
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        const out = document.getElementById('policy-action-plan-output');
+        if (!state.policyPlanGenerated) {
+          out.innerHTML = `
+            <div style="background:#ffffff; border:1px dashed var(--border-strong); border-radius:var(--radius-sm); padding:14px; font-size:0.8rem; color:var(--text-secondary);">
+              Click <strong>Generate Policy &amp; Climate Finance Action Plan</strong> above to generate concrete steps tailored to your current alignment statuses.
+            </div>
+          `;
+          return;
+        }
+
+        const steps = state.policies.map(pol => {
+          if (pol.status === 'Aligned') {
+            return `<li><strong>${pol.code} (Aligned):</strong> Submit quarterly verified household &amp; CO₂e logs to maintain national/county registry standing.</li>`;
+          }
+          if (pol.status === 'In Progress') {
+            return `<li><strong>${pol.code} (In Progress):</strong> Attach certified Dossier (Screen 5) to finalize Ward Climate Change Planning Committee tranche approval.</li>`;
+          }
+          return `<li><strong>${pol.code} (Gap Identified):</strong> Convene local network and County Environment Officer to map field evidence into ${pol.code} compliance &amp; Target 13.a/13.b grant templates.</li>`;
+        }).join('');
+
+        out.innerHTML = `
+          <div style="background:#ffffff; border:1px solid var(--emerald-200); border-radius:var(--radius-sm); padding:14px;">
+            <div style="font-size:0.78rem; font-weight:800; color:var(--emerald-800); margin-bottom:8px;">
+              GENERATED POLICY &amp; CLIMATE FINANCE ACTION PLAN:
+            </div>
+            <ul style="margin:0; padding-left:18px; font-size:0.8rem; color:var(--text-primary); display:flex; flex-direction:column; gap:8px;">
+              ${steps}
+            </ul>
+          </div>
+        `;
+      }
+
+      function renderDossier(metrics) {
+        document.getElementById('report-subtitle').textContent =
+          `Network: ${state.networkName} • Overall Track 3 Validation & Partnership Readiness: ${metrics.overallPct}%`;
+
+        document.getElementById('rep-kpi-prob').textContent = `${metrics.probPct}%`;
+        document.getElementById('rep-sub-prob').textContent = `${metrics.verifiedProbs} / ${metrics.totalProbs} verified on ground`;
+
+        document.getElementById('rep-kpi-local').textContent = `${metrics.verifiedProjects} / ${metrics.totalProjects}`;
+        document.getElementById('rep-sub-local').textContent = `${metrics.localPct}% initiative verification score`;
+
+        document.getElementById('rep-kpi-comp').textContent = `${metrics.compPct}%`;
+        document.getElementById('rep-sub-comp').textContent = `${metrics.roadPct}% bridging roadmap complete`;
+
+        document.getElementById('rep-kpi-policy').textContent = `${metrics.policyPct}%`;
+        document.getElementById('rep-sub-policy').textContent = `${metrics.alignedCount} / ${metrics.totalPolicies} policies aligned`;
+
+        // Partner Track Selection State
+        document.querySelectorAll('#partner-track-grid .partner-track-btn').forEach(btn => {
+          btn.classList.toggle('selected', btn.getAttribute('data-track') === state.selectedPartnerTrack);
+        });
+
+        const partnerOut = document.getElementById('partner-commitment-output');
+        if (state.partnerCommitment) {
+          partnerOut.innerHTML = `
+            <div style="background:#ffffff; border:1.5px solid var(--emerald-600); border-radius:8px; padding:12px; font-size:0.8rem;">
+              <div style="font-weight:800; color:var(--emerald-800);">&#10003; PARTNERSHIP COMMITMENT LOGGED</div>
+              <div style="font-weight:700; margin-top:4px;">Track: ${state.partnerCommitment.track}</div>
+              <div><strong>Partner:</strong> ${state.partnerCommitment.name} (${state.partnerCommitment.org})</div>
+              <div style="color:var(--text-secondary); margin-top:4px;">"${state.partnerCommitment.note}"</div>
+            </div>
+          `;
+        } else {
+          partnerOut.innerHTML = '';
+        }
+
+        // Sign-off status
+        const signCard = document.getElementById('signoff-status-card');
+        if (state.signOff.name) {
+          signCard.innerHTML = `
+            <div style="background:#ffffff; border:1px solid var(--emerald-600); border-radius:8px; padding:10px 12px;">
+              <div style="font-weight:800; color:var(--emerald-800);">&#10003; CERTIFIED COMMUNITY ATTESTATION</div>
+              <div style="font-weight:700; margin-top:3px;">${state.signOff.name}</div>
+              <div style="color:var(--text-secondary);">${state.signOff.role} &bull; ${state.signOff.ward}</div>
+              <div style="font-size:0.72rem; color:var(--emerald-700); margin-top:2px;">${state.signOff.date}</div>
+            </div>
+          `;
+        } else {
+          signCard.innerHTML = `<span style="color:var(--text-muted);">Certification Status: Pending local validator sign-off.</span>`;
+        }
+
+        // Evidence Digest
+        document.getElementById('report-evidence-list').innerHTML = state.problems.map(p => `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:#ffffff; border:1px solid var(--border-light); border-radius:8px; padding:8px 10px; margin-bottom:6px; font-size:0.78rem;">
+            <div>
+              <strong>${p.code}. ${p.title}</strong>
+              <span style="color:var(--text-muted); font-size:0.72rem; display:block;">${p.evidence}</span>
+            </div>
+            <span class="${p.verified ? 'tag-emerald' : 'tag-gray'}" style="flex-shrink:0;">
+              ${p.verified ? 'Verified' : 'Pending'}
+            </span>
+          </div>
+        `).join('');
+      }
+
+      function renderAll() {
+        const metrics = calculateMetrics();
+        renderOverview(metrics);
+        renderLocalManagement();
+        renderCompetency(metrics);
+        renderPolicy(metrics);
+        renderDossier(metrics);
+      }
+
+      // ---------------------------------------------------------------------
+      // 7. EVENT LISTENERS & DELEGATION
+      // ---------------------------------------------------------------------
+      function bindEvents() {
+        document.getElementById('btn-brand-home').addEventListener('click', () => switchTab('overview'));
+        document.getElementById('btn-load-sample').addEventListener('click', loadSampleProfile);
+        document.getElementById('btn-hero-sample').addEventListener('click', loadSampleProfile);
+        document.getElementById('btn-reset-data').addEventListener('click', resetData);
+
+        document.getElementById('btn-partner-jump').addEventListener('click', () => switchTab('dossier'));
+        document.getElementById('btn-callout-partner').addEventListener('click', () => switchTab('dossier'));
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+        });
+
+        document.getElementById('btn-hero-verify-solution').addEventListener('click', () => switchTab('local'));
+        document.getElementById('btn-hero-verify-problem').addEventListener('click', () => {
+          const card = document.getElementById('problem-verification-card');
+          if (card) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            card.classList.add('highlight-pulse');
+            setTimeout(() => card.classList.remove('highlight-pulse'), 1400);
+          }
+        });
+
+        document.getElementById('btn-verify-all-problems').addEventListener('click', () => {
+          state.problems = state.problems.map(p => ({ ...p, verified: true }));
+          renderAll();
+          showToast('All 6 real-world climate & equity problems verified on ground!');
+        });
+
+        // Screen 2: Toggle & Submit Local Initiative
+        document.getElementById('btn-toggle-project-form').addEventListener('click', () => {
+          document.getElementById('new-project-form-card').classList.toggle('hidden');
+        });
+
+        document.getElementById('form-add-project').addEventListener('submit', e => {
+          e.preventDefault();
+          const title = document.getElementById('inp-proj-title').value.trim();
+          const ward = document.getElementById('inp-proj-ward').value.trim();
+          const sdg = document.getElementById('inp-proj-sdg').value;
+          const households = parseInt(document.getElementById('inp-proj-households').value, 10) || 0;
+          const jobs = parseInt(document.getElementById('inp-proj-jobs').value, 10) || 0;
+          const co2 = parseInt(document.getElementById('inp-proj-co2').value, 10) || 0;
+          const evidence = document.getElementById('inp-proj-evidence').value.trim();
+          const verified = document.getElementById('inp-proj-verified').checked;
+
+          if (!title || !ward || !evidence) return;
+
+          state.projects.unshift({
+            id: 'proj-' + Date.now(),
+            title,
+            ward,
+            sdg,
+            households,
+            jobs,
+            co2,
+            evidence,
+            verified
+          });
+
+          e.target.reset();
+          document.getElementById('inp-proj-households').value = 180;
+          document.getElementById('inp-proj-jobs').value = 20;
+          document.getElementById('inp-proj-co2').value = 48;
+          document.getElementById('inp-proj-verified').checked = true;
+
+          renderAll();
+          showToast(`Registered local initiative: "${title}"`);
+        });
+
+        document.getElementById('sdg-filter-pills').addEventListener('click', e => {
+          const pill = e.target.closest('.filter-pill');
+          if (!pill) return;
+          state.sdgFilter = pill.getAttribute('data-sdg');
+          renderLocalManagement();
+        });
+
+        document.getElementById('btn-next-to-competency').addEventListener('click', () => switchTab('competency'));
+        document.getElementById('btn-next-to-policy').addEventListener('click', () => switchTab('policy'));
+        document.getElementById('btn-next-to-dossier').addEventListener('click', () => switchTab('dossier'));
+
+        // Screen 3: Phase Tabs & Sliders
+        document.getElementById('roadmap-phase-tabs').addEventListener('click', e => {
+          const tab = e.target.closest('.phase-tab-btn');
+          if (!tab) return;
+          state.activePhase = Number(tab.getAttribute('data-phase'));
+          renderCompetency(calculateMetrics());
+        });
+
+        document.getElementById('competency-sliders-list').addEventListener('input', e => {
+          if (e.target.getAttribute('data-action') === 'slide-comp') {
+            const id = e.target.getAttribute('data-id');
+            const val = parseInt(e.target.value, 10);
+            state.competencies = state.competencies.map(c => c.id === id ? { ...c, score: val } : c);
+            renderAll();
+          }
+        });
+
+        // Screen 4: Generate Policy & Climate Finance Action Plan
+        document.getElementById('btn-generate-policy-plan').addEventListener('click', () => {
+          state.policyPlanGenerated = true;
+          renderPolicy(calculateMetrics());
+          showToast('Policy & Climate Finance Action Plan generated!');
+        });
+
+        // Screen 5: Partner Track Selector, Inquiry Form, Validator Sign-Off, Copy & Print
+        document.getElementById('partner-track-grid').addEventListener('click', e => {
+          const btn = e.target.closest('.partner-track-btn');
+          if (!btn) return;
+          state.selectedPartnerTrack = btn.getAttribute('data-track');
+          renderDossier(calculateMetrics());
+        });
+
+        document.getElementById('form-partner-inquiry').addEventListener('submit', e => {
+          e.preventDefault();
+          const name = document.getElementById('inp-partner-name').value.trim();
+          const org = document.getElementById('inp-partner-org').value.trim();
+          const note = document.getElementById('inp-partner-note').value.trim();
+          if (!name || !org || !note) return;
+
+          state.partnerCommitment = {
+            track: state.selectedPartnerTrack,
+            name,
+            org,
+            note
+          };
+          renderDossier(calculateMetrics());
+          showToast('Partnership & Collaboration Commitment logged!');
+        });
+
+        document.getElementById('form-signoff').addEventListener('submit', e => {
+          e.preventDefault();
+          const name = document.getElementById('inp-sign-name').value.trim();
+          const role = document.getElementById('inp-sign-role').value.trim();
+          const ward = document.getElementById('inp-sign-ward').value.trim();
+          if (!name || !role || !ward) return;
+          state.signOff = { name, role, ward, date: 'Certified Nov 26, 2026' };
+          renderDossier(calculateMetrics());
+          showToast('Community Validator Sign-Off certified!');
+        });
+
+        document.getElementById('btn-copy-brief').addEventListener('click', () => {
+          const m = calculateMetrics();
+          const lines = [
+            `PLANET IS OUR HOME — TRACK 3 VALIDATION & PARTNERSHIP BRIEF`,
+            `Network: ${state.networkName}`,
+            `Overall Readiness Score: ${m.overallPct}%`,
+            `1. Ground Problems Verified: ${m.verifiedProbs}/${m.totalProbs} (${m.probPct}%)`,
+            `2. Local Env. Initiatives Verified: ${m.verifiedProjects}/${m.totalProjects} (${m.localPct}%)`,
+            `3. AI Competency & Roadmap: ${m.compPct}% (${m.roadPct}% roadmap complete)`,
+            `4. National Policy & Finance Alignment: ${m.alignedCount}/${m.totalPolicies} aligned (${m.policyPct}%)`,
+            `Selected Collaboration Track: ${state.selectedPartnerTrack}`,
+            state.partnerCommitment
+              ? `Partner Commitment: ${state.partnerCommitment.name} (${state.partnerCommitment.org}) — "${state.partnerCommitment.note}"`
+              : `Open to Technical Co-Builders, Climate Finance Partners, Field NGOs & Hiring/Fellowships.`,
+            state.signOff.name
+              ? `Certified By: ${state.signOff.name} (${state.signOff.role}, ${state.signOff.ward})`
+              : `Validator Sign-Off: Pending`
+          ];
+
+          const ta = document.createElement('textarea');
+          ta.value = lines.join('\n');
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('Partnership & Project Brief copied to clipboard!');
+          } catch (err) {
+            showToast('Use Print / Save PDF Dossier to export.');
+          }
+          document.body.removeChild(ta);
+        });
+
+        document.getElementById('btn-print-pdf').addEventListener('click', () => window.print());
+
+        // Modal controls
+        document.getElementById('btn-close-modal').addEventListener('click', closeEvidenceModal);
+        document.getElementById('btn-cancel-modal').addEventListener('click', closeEvidenceModal);
+        document.getElementById('btn-save-modal').addEventListener('click', saveEvidenceModal);
+        document.getElementById('evidence-modal').addEventListener('click', e => {
+          if (e.target.id === 'evidence-modal') closeEvidenceModal();
+        });
+
+        // Global Delegated Click Handler
+        document.body.addEventListener('click', e => {
+          const trigger = e.target.closest('[data-action]');
+          if (!trigger) return;
+
+          const action = trigger.getAttribute('data-action');
+          const id = trigger.getAttribute('data-id');
+
+          if (action === 'toggle-problem') {
+            state.problems = state.problems.map(p => p.id === id ? { ...p, verified: !p.verified } : p);
+            renderAll();
+            showToast('Updated ground-truth problem verification.');
+          } else if (action === 'edit-problem-evidence') {
+            openEvidenceModal('problem', id);
+          } else if (action === 'toggle-sdg-card') {
+            state.expandedSdgId = state.expandedSdgId === id ? null : id;
+            renderOverview(calculateMetrics());
+          } else if (action === 'toggle-project-verify') {
+            state.projects = state.projects.map(p => p.id === id ? { ...p, verified: !p.verified } : p);
+            renderAll();
+            showToast('Updated initiative verification status.');
+          } else if (action === 'edit-project-evidence') {
+            openEvidenceModal('project', id);
+          } else if (action === 'trigger-sample') {
+            loadSampleProfile();
+          } else if (action === 'step-comp') {
+            const delta = parseInt(trigger.getAttribute('data-delta'), 10);
+            state.competencies = state.competencies.map(c => {
+              if (c.id !== id) return c;
+              return { ...c, score: Math.min(5, Math.max(1, c.score + delta)) };
+            });
+            renderAll();
+          } else if (action === 'toggle-roadmap') {
+            state.roadmap = state.roadmap.map(r => r.id === id ? { ...r, done: !r.done } : r);
+            renderAll();
+          } else if (action === 'set-policy-status') {
+            const status = trigger.getAttribute('data-status');
+            state.policies = state.policies.map(pol => pol.id === id ? { ...pol, status } : pol);
+            renderAll();
+            showToast(`Policy status updated to "${status}".`);
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+          bindEvents();
+          renderAll();
+        });
+      } else {
+        bindEvents();
+        renderAll();
+      }
+    })();
+  </script>
+</body>
+</html>
